@@ -47,6 +47,7 @@
   "image":["https://www.cafevillage.be/hero-evening.jpg","https://www.cafevillage.be/table-dhote.jpg","https://www.cafevillage.be/potager.jpg"],
   "logo":"https://www.cafevillage.be/logo-dark.png",
   "telephone":"+3223569789",
+  "acceptsReservations":"https://cafevillage-reservation.urbanpos.be",
   "email":"infos@cafevillage.be",
   "address":{"@type":"PostalAddress","streetAddress":"Allée des Artistes 4, boîte 2","addressLocality":"Waterloo","postalCode":"1410","addressRegion":"Brabant wallon","addressCountry":"BE"},
   "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"22:00"}],
@@ -694,9 +695,10 @@
       </div>
       <div class="reserve-cta reveal reveal-delay-1">
         <p class="eyebrow" style="color:var(--gold)">Réservation en ligne</p>
-        <h3>Bientôt disponible</h3>
-        <p>Notre système de réservation en ligne arrive très prochainement. En attendant, on garde votre table par téléphone.</p>
-        <a href="tel:+3223569789" class="btn btn-solid" style="border:none;">Appeler le (02) 356 97 89</a>
+        <h3>Réservez votre table</h3>
+        <p>Choisissez votre date, votre heure et le nombre de convives en quelques clics. Une question ? On vous répond par téléphone.</p>
+        <a href="https://cafevillage-reservation.urbanpos.be" target="_blank" rel="noopener" class="btn btn-solid" style="border:none;">Réserver en ligne</a>
+        <p style="margin-top:14px;"><a href="tel:+3223569789" style="text-decoration:underline;">ou appeler le (02) 356 97 89</a></p>
       </div>
     </div>
   </section>
@@ -914,4 +916,15 @@
   });
 </script>
 
+<script>
+  window.RestomaxBook = {
+    storeUid: '917a30cf-48de-4428-bfc8-45f111d8ee27'
+  };
+  (function() {
+    var script = document.createElement('script');
+    script.id = 'restomaxbook-widget-injector';
+    script.src = 'https://book.restomax.com/scripts/widget.js';
+    document.head.appendChild(script);
+  })();
+</script>
 </body></html>
