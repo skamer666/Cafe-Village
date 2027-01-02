@@ -440,19 +440,10 @@
     footer{padding-block:var(--space-xl) var(--space-md);}
   }
 
-  /* ---------- bandeau info exceptionnelle ---------- */
-  #notice{position:fixed; top:0; left:0; right:0; z-index:110; display:flex; align-items:center; justify-content:center; gap:12px; padding:9px 44px 9px 16px; background:var(--terracotta); color:var(--cream); font-size:.9rem; line-height:1.35; text-align:center;}
-  #notice button{position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:0; color:var(--cream); font-size:1.4rem; line-height:1; padding:6px 10px; cursor:pointer;}
-  body.has-notice header{top:var(--notice-h,40px);}
-  @media (max-width:600px){#notice{font-size:.8rem; padding:8px 40px 8px 12px;}}
 </style>
 </head>
 <body>
 
-<div id="notice" role="status" data-until="2027-01-02">
-  <span><strong>Info horaires :</strong> fermé ce 31 décembre. Demain 1er janvier : fermé le soir, ouvert en journée uniquement pour le brunch.</span>
-  <button type="button" aria-label="Fermer l'information">&times;</button>
-</div>
 
 <header id="site-header">
   <a href="#top" class="brand">
@@ -698,7 +689,7 @@
           <div><strong>Adresse</strong>4 Allée des Artistes, Waterloo</div>
           <div><strong>Téléphone</strong><a href="tel:+3223569789">(02) 356 97 89</a></div>
           <div><strong>E-mail</strong><a href="mailto:infos@cafevillage.be">infos@cafevillage.be</a></div>
-          <div><strong>Horaires</strong>Lundi au vendredi : 11h30 à 22h<br>Samedi et dimanche : 10h à 22h<span class="notice-only"><br><em>Exceptionnel : fermé le 31 décembre. Le 1er janvier, brunch uniquement en journée, fermé le soir.</em></span></div>
+          <div><strong>Horaires</strong>Lundi au vendredi : 11h30 à 22h<br>Samedi et dimanche : 10h à 22h</div>
           <div><strong>Suivez-nous</strong>
             <a href="https://www.facebook.com/share/1E9D7pbeTp/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/cafevillage_?exln=dHowdTJoNng5dWNy" target="_blank" rel="noopener">Instagram</a>
           </div>
@@ -928,16 +919,6 @@
   });
 </script>
 
-<script>
-(function(){
-  var n=document.getElementById('notice'); if(!n) return;
-  function end(){document.body.classList.remove('has-notice'); n.remove(); document.querySelectorAll('.notice-only').forEach(function(e){e.remove();});}
-  if(new Date() >= new Date(n.getAttribute('data-until')+'T00:00:00')){end(); return;}
-  function setH(){document.documentElement.style.setProperty('--notice-h', n.offsetHeight+'px');}
-  document.body.classList.add('has-notice'); setH(); window.addEventListener('resize', setH);
-  n.querySelector('button').addEventListener('click', function(){document.body.classList.remove('has-notice'); n.remove();});
-})();
-</script>
 <script>
   window.RestomaxBook = {
     storeUid: '917a30cf-48de-4428-bfc8-45f111d8ee27'
